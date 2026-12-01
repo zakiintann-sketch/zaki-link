@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pusat Belajar Digital</title>
+
+<style>
+:root {
+  --primary: #6558ed;
+  --dark: #202044;
+  --muted: #777b91;
+  --bg: #f5f6ff;
+  --white: #fff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+}
+header {
+  background: white;
+  padding: 17px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 12px #0000000a;
+}
+.logo { font-size: 21px; font-weight: bold; color: var(--primary); }
+nav { display: flex; gap: 20px; }
+nav a {
+  text-decoration: none;
+  color: var(--dark);
+  font-size: 14px;
+  cursor: pointer;
+}
+nav a:hover { color: var(--primary); }
+main { max-width: 1200px; margin: auto; padding: 30px 5%; }
+.hero {
+  background: linear-gradient(120deg,#6558ed,#9c69ed);
+  color: white;
+  border-radius: 22px;
+  padding: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.hero h1 { font-size: 35px; margin: 0 0 12px; }
+.hero p { line-height: 1.6; }
+.hero-icon { font-size: 85px; }
+.btn {
+  border: none;
+  background: var(--primary);
+  color: white;
+  padding: 12px 19px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.btn:hover { opacity: .85; }
+.btn-light { background: white; color: var(--primary); }
+.section-title { margin: 35px 0 18px; }
+.section-title h2 { margin-bottom: 5px; }
+.section-title p { color: var(--muted); font-size: 14px; }
+.stats, .grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 17px;
+}
+.stat, .card {
+  background: white;
+  border-radius: 16px;
+  padding: 21px;
+  box-shadow: 0 4px 15px #28285c08;
+}
+.stat strong { font-size: 26px; display: block; margin: 9px 0; }
+.stat span { color: var(--muted); font-size: 13px; }
+.card { transition: .2s; }
+.card:hover { transform: translateY(-3px); }
+.card-icon { font-size: 34px; }
+.card h3 { margin: 12px 0 7px; }
+.card p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.card button { margin-top: 8px; }
+.search {
+  width: 100%;
+  border: 1px solid #e1e1ef;
+  padding: 14px;
+  border-radius: 11px;
+  margin: 10px 0 18px;
+  outline-color: var(--primary);
+}
+.subject-tag {
+  display: inline-block;
+  padding: 5px 9px;
+  background: #eeeaff;
+  color: var(--primary);
+  border-radius: 7px;
+  font-size: 12px;
+}
+.hidden { display: none !important; }
+#content {
+  background: white;
+  border-radius: 17px;
+  padding: 25px;
+  margin-top: 20px;
+  line-height: 1.8;
+}
+#content h2 { color: var(--primary); }
+#content h3 { margin-top: 22px; }
+.question {
+  padding: 15px;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  margin: 14px 0;
+}
+.question label { display: block; margin: 10px 0; cursor: pointer; }
+input[type=radio] { margin-right: 8px; }
+input[type=text], input[type=date], input[type=time],
+input[type=number] {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  width: 100%;
+  margin: 7px 0 14px;
+}
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 30px;
+  font-size: 13px;
+}
+@media(max-width:700px) {
+  nav { gap: 9px; flex-wrap: wrap; }
+  nav a { font-size: 12px; }
+  .hero { padding: 25px; }
+  .hero h1 { font-size: 26px; }
+  .hero-icon { font-size: 48px; }
+  .stats,.grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎓 PusatBelajar</div>
+  <nav>
+    <a onclick="home()">Beranda</a>
+    <a onclick="showSubjects()">Materi</a>
+    <a onclick="showQuiz()">Kuis</a>
+    <a onclick="showCalculator()">Kalkulator</a>
+    <a onclick="showSchedule()">Jadwal</a>
+  </nav>
+</header>
+
+<main>
+
+<section id="homePage">
+  <div class="hero">
+    <div>
+      <h1>Belajar Lebih Mudah! 🚀</h1>
+      <p>Temukan materi pelajaran SMP dan SMA, latihan soal,<br>
+      dan tingkatkan kemampuanmu setiap hari.</p>
+      <button class="btn btn-light" onclick="showSubjects()">
+        Mulai Belajar →
+      </button>
+    </div>
+    <div class="hero-icon">📚</div>
+  </div>
+
+  <div class="section-title">
+    <h2>Dashboard Belajar</h2>
+    <p>Selamat datang di ruang belajar digitalmu.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">📖<strong id="learnCount">0</strong>
+      <span>Materi dibuka</span></div>
+    <div class="stat">🏆<strong id="quizCount">0</strong>
+      <span>Kuis selesai</span></div>
+    <div class="stat">⭐<strong id="bestScore">0</strong>
+      <span>Nilai terbaik</span></div>
+  </div>
+
+  <div class="section-title">
+    <h2>Fitur Utama</h2>
+    <p>Pilih fitur yang ingin kamu gunakan.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">📚</div>
+      <h3>Materi Pelajaran</h3>
+      <p>Belajar matematika, IPA, IPS, Bahasa Indonesia dan Inggris.</p>
+      <button class="btn" onclick="showSubjects()">Buka Materi</button>
+    </div>
+    <div class="card">
+      <div class="card-icon">📝</div>
+      <h3>Latihan Kuis</h3>
+      <p>Uji kemampuanmu dengan latihan soal pilihan ganda.</p>
+      <button class="btn" onclick="showQuiz()">Mulai Kuis</button>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧮</div>
+      <h3>Kalkulator</h3>
+      <p>Hitung angka dengan kalkulator sederhana.</p>
+      <button class="btn" onclick="showCalculator()">Buka Kalkulator</button>
+    </div>
+    <div class="card">
+      <div class="card-icon">📅</div>
+      <h3>Jadwal Belajar</h3>
+      <p>Buat jadwal belajar dan simpan kegiatanmu.</p>
+      <button class="btn" onclick="showSchedule()">Buat Jadwal</button>
+    </div>
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h3>Perkembangan</h3>
+      <p>Lihat jumlah materi dan hasil kuis yang sudah kamu kerjakan.</p>
+      <button class="btn" onclick="showProgress()">Lihat Nilai</button>
+    </div>
+    <div class="card">
+      <div class="card-icon">💡</div>
+      <h3>Tips Belajar</h3>
+      <p>Temukan cara belajar yang lebih efektif.</p>
+      <button class="btn" onclick="showTips()">Baca Tips</button>
+    </div>
+  </div>
+</section>
+
+<section id="otherPage" class="hidden">
+  <button class="btn" onclick="home()">← Kembali ke Beranda</button>
+  <div id="content"></div>
+</section>
+
+</main>
+
+<footer>
+  © 2026 Pusat Belajar Digital | Belajar, Berkembang, Berprestasi 🎓
+</footer>
+
+<script>
+const subjects = [
+ {
+  name:"Matematika",icon:"📐",level:"SMP / SMA",
+  desc:"Belajar angka, aljabar dan geometri.",
+  topics:[
+   ["Aljabar","Aljabar adalah cabang matematika yang menggunakan huruf untuk mewakili bilangan.","Contoh: 2x + 3 = 9. Maka 2x = 6 dan x = 3."],
+   ["Persamaan Linear","Persamaan linear satu variabel memiliki bentuk ax + b = c.","Contoh: x + 5 = 12. Maka x = 7."],
+   ["Bangun Datar","Bangun datar memiliki dua dimensi, yaitu panjang dan lebar.","Luas persegi = sisi × sisi. Luas persegi panjang = panjang × lebar."]
+  ]
+ },
+ {
+  name:"IPA",icon:"🔬",level:"SMP / SMA",
+  desc:"Pelajari alam, makhluk hidup dan energi.",
+  topics:[
+   ["Sistem Pernapasan","Sistem pernapasan membantu manusia mengambil oksigen.","Organ pernapasan meliputi hidung, tenggorokan, dan paru-paru."],
+   ["Fotosintesis","Fotosintesis adalah proses tumbuhan membuat makanan.","Tumbuhan membutuhkan cahaya matahari, air, dan karbon dioksida."],
+   ["Gaya dan Gerak","Gaya adalah tarikan atau dorongan yang dapat mengubah gerak benda.","Rumus gaya: F = m × a."]
+  ]
+ },
+ {
+  name:"IPS",icon:"🌍",level:"SMP / SMA",
+  desc:"Belajar sejarah, ekonomi dan geografi.",
+  topics:[
+   ["Kegiatan Ekonomi","Kegiatan ekonomi adalah aktivitas manusia untuk memenuhi kebutuhan.","Terdiri dari produksi, distribusi, dan konsumsi."],
+   ["Interaksi Sosial","Interaksi sosial adalah hubungan timbal balik antarindividu atau kelompok.","Contohnya kerja sama, persaingan, dan komunikasi."],
+   ["Peta dan Geografi","Peta merupakan gambaran permukaan bumi pada bidang datar.","Peta memiliki judul, skala, legenda, dan arah mata angin."]
+  ]
+ },
+ {
+  name:"Bahasa Indonesia",icon:"📖",level:"SMP / SMA",
+  desc:"Tingkatkan kemampuan membaca dan menulis.",
+  topics:[
+   ["Teks Deskripsi","Teks deskripsi menggambarkan suatu objek secara terperinci.","Tujuannya agar pembaca dapat membayangkan objek tersebut."],
+   ["Teks Narasi","Teks narasi menyampaikan cerita atau rangkaian peristiwa.","Memiliki unsur tokoh, latar, alur, dan konflik."],
+   ["Teks Argumentasi","Teks argumentasi menyampaikan pendapat disertai alasan dan bukti.","Tujuannya meyakinkan pembaca."]
+  ]
+ },
+ {
+  name:"Bahasa Inggris",icon:"🌐",level:"SMP / SMA",
+  desc:"Belajar vocabulary dan grammar.",
+  topics:[
+   ["Simple Present Tense","Digunakan untuk kebiasaan dan fakta umum.","Contoh: She goes to school every day."],
+   ["Simple Past Tense","Digunakan untuk kejadian yang sudah terjadi.","Contoh: I visited my grandmother yesterday."],
+   ["Vocabulary","Vocabulary berarti kumpulan kosakata dalam bahasa Inggris.","Book = buku, School = sekolah, Friend = teman."]
+  ]
+ },
+ {
+  name:"Informatika",icon:"💻",level:"SMP / SMA",
+  desc:"Kenali teknologi dan dasar pemrograman.",
+  topics:[
+   ["Apa itu Komputer?","Komputer adalah perangkat elektronik untuk mengolah data.","Komponen utama: hardware, software, dan brainware."],
+   ["Dasar HTML","HTML adalah bahasa markup untuk membuat struktur halaman web.","Tag dasar: html, head, title, body, h1, p."],
+   ["Algoritma","Algoritma adalah urutan langkah untuk menyelesaikan masalah.","Contoh: masukkan angka, hitung, lalu tampilkan hasil."]
+  ]
+ }
+];
+
+let learnCount = Number(localStorage.getItem("learnCount") || 0);
+let quizCount = Number(localStorage.getItem("quizCount") || 0);
+let bestScore = Number(localStorage.getItem("bestScore") || 0);
+
+function updateStats(){
+ document.getElementById("learnCount").textContent=learnCount;
+ document.getElementById("quizCount").textContent=quizCount;
+ document.getElementById("bestScore").textContent=bestScore;
+}
+updateStats();
+
+function home(){
+ document.getElementById("homePage").classList.remove("hidden");
+ document.getElementById("otherPage").classList.add("hidden");
+ window.scrollTo(0,0);
+}
+
+function page(title,html){
+ document.getElementById("homePage").classList.add("hidden");
+ document.getElementById("otherPage").classList.remove("hidden");
+ document.getElementById("content").innerHTML="<h2>"+title+"</h2>"+html;
+ window.scrollTo(0,0);
+}
+
+function showSubjects(){
+ let html='<input class="search" id="search" placeholder="🔍 Cari mata pelajaran..." oninput="filterSubjects()"><div class="grid" id="subjectGrid">';
+ subjects.forEach((s,i)=>{
+ html+=`<div class="card subject-card" data-name="${s.name.toLowerCase()}">
+ <div class="card-icon">${s.icon}</div><span class="subject-tag">${s.level}</span>
+ <h3>${s.name}</h3><p>${s.desc}</p>
+ <button class="btn" onclick="openSubject(${i})">Pelajari →</button></div>`;
+ });
+ html+='</div>';
+ page("📚 Materi Pelajaran",html);
+}
+
+function filterSubjects(){
+ let q=document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll(".subject-card").forEach(card=>{
+ card.style.display=card.dataset.name.includes(q)?"block":"none";
+ });
+}
+
+function openSubject(i){
+ let s=subjects[i];
+ let html=`<p>${s.desc}</p><h3>Daftar Materi:</h3>`;
+ s.topics.forEach((t,j)=>{
+ html+=`<div class="card" style="margin:12px 0">
+ <h3>${j+1}. ${t[0]}</h3>
+ <p>${t[1]}</p>
+ <button class="btn" onclick="openTopic(${i},${j})">Buka Materi</button>
+ </div>`;
+ });
+ page(s.icon+" "+s.name,html);
+}
+
+function openTopic(i,j){
+ let t=subjects[i].topics[j];
+ learnCount++;
+ localStorage.setItem("learnCount",learnCount);
+ updateStats();
+ page("📖 "+t[0],`
+ <h3>Penjelasan Materi</h3>
+ <p>${t[1]}</p>
+ <h3>Contoh dan Pembahasan</h3>
+ <p>${t[2]}</p>
+ <div class="card"><h3>💡 Ingat!</h3>
+ <p>Bacalah materi ini dengan teliti dan coba pahami contohnya.</p></div>
+ <button class="btn" onclick="openSubject(${i})">← Materi Lainnya</button>
+ `);
+}
+
+// KUIS
+const questions=[
+ {q:"Hasil dari 8 × 7 adalah?",a:["54","56","64","48"],correct:1},
+ {q:"Planet tempat manusia tinggal adalah?",a:["Mars","Venus","Bumi","Jupiter"],correct:2},
+ {q:"Sinonim kata 'indah' adalah?",a:["Jelek","Cantik","Buruk","Kotor"],correct:1},
+ {q:"Bahasa Inggris dari 'Buku' adalah?",a:["Pen","Table","Book","Chair"],correct:2},
+ {q:"Organ utama pernapasan manusia adalah?",a:["Jantung","Paru-paru","Lambung","Ginjal"],correct:1},
+ {q:"Hasil dari 100 ÷ 4 adalah?",a:["20","25","30","40"],correct:1},
+ {q:"HTML digunakan untuk?",a:["Membuat struktur web","Memasak","Menggambar tangan","Mengedit suara"],correct:0},
+ {q:"Proses tumbuhan membuat makanan disebut?",a:["Respirasi","Evaporasi","Fotosintesis","Adaptasi"],correct:2},
+ {q:"Kegiatan menghasilkan barang disebut?",a:["Konsumsi","Produksi","Distribusi","Transaksi"],correct:1},
+ {q:"Simple Past Tense digunakan untuk?",a:["Masa depan","Kejadian lampau","Kebiasaan","Perintah"],correct:1}
+];
+
+function showQuiz(){
+ let html='<p>Jawab 10 soal berikut. Setiap jawaban benar bernilai 10 poin.</p><form id="quizForm">';
+ questions.forEach((q,i)=>{
+ html+=`<div class="question"><b>${i+1}. ${q.q}</b>`;
+ q.a.forEach((a,j)=>{
+ html+=`<label><input type="radio" name="q${i}" value="${j}" required>${a}</label>`;
+ });
+ html+='</div>';
+ });
+ html+='<button class="btn" type="submit">Periksa Jawaban</button></form><div id="quizResult"></div>';
+ page("📝 Latihan Kuis",html);
+ document.getElementById("quizForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ let score=0;
+ questions.forEach((q,i)=>{
+ let answer=document.querySelector(`input[name="q${i}"]:checked`);
+ if(answer && Number(answer.value)===q.correct)score+=10;
+ });
+ quizCount++;
+ bestScore=Math.max(bestScore,score);
+ localStorage.setItem("quizCount",quizCount);
+ localStorage.setItem("bestScore",bestScore);
+ updateStats();
+ document.getElementById("quizResult").innerHTML=`
+ <div class="card" style="margin-top:20px">
+ <h2>🎉 Kuis Selesai!</h2>
+ <h1>${score}/100</h1>
+ <p>${score>=80?"Hebat! Pertahankan prestasimu!":score>=60?"Bagus! Terus berlatih!":"Jangan menyerah, ayo belajar lagi!"}</p>
+ <button class="btn" onclick="showQuiz()">Ulangi Kuis</button>
+ </div>`;
+ });
+}
+
+// KALKULATOR
+function showCalculator(){
+ page("🧮 Kalkulator",`
+ <p>Masukkan dua angka untuk melakukan perhitungan.</p>
+ <label>Angka pertama</label><input type="number" id="num1" placeholder="Masukkan angka">
+ <label>Angka kedua</label><input type="number" id="num2" placeholder="Masukkan angka">
+ <div class="grid">
+ <button class="btn" onclick="calculate('+')">Tambah (+)</button>
+ <button class="btn" onclick="calculate('-')">Kurang (-)</button>
+ <button class="btn" onclick="calculate('*')">Kali (×)</button>
+ <button class="btn" onclick="calculate('/')">Bagi (÷)</button>
+ </div>
+ <h3 id="calcResult">Hasil: -</h3>
+ `);
+}
+function calculate(op){
+ let a=document.getElementById("num1").value;
+ let b=document.getElementById("num2").value;
+ if(a===""||b===""){alert("Masukkan kedua angka terlebih dahulu!");return;}
+ a=Number(a);b=Number(b);
+ let result;
+ if(op==="+")result=a+b;
+ if(op==="-")result=a-b;
+ if(op==="*")result=a*b;
+ if(op==="/"){
+ if(b===0){alert("Tidak bisa membagi dengan nol!");return;}
+ result=a/b;
+ }
+ document.getElementById("calcResult").textContent="Hasil: "+result;
+}
+
+// JADWAL
+function showSchedule(){
+ let schedules=JSON.parse(localStorage.getItem("schedules")||"[]");
+ let html=`
+ <h3>Tambah Jadwal Belajar</h3>
+ <form id="scheduleForm">
+ <label>Nama kegiatan</label><input id="activity" type="text" required placeholder="Contoh: Belajar Matematika">
+ <label>Tanggal</label><input id="date" type="date" required>
+ <label>Waktu</label><input id="time" type="time" required>
+ <button class="btn">Simpan Jadwal</button>
+ </form>
+ <h3>📅 Jadwal Saya</h3><div id="scheduleList"></div>`;
+ page("Jadwal Belajar",html);
+ function render(){
+  document.getElementById("scheduleList").innerHTML=schedules.length?
+  schedules.map((s,i)=>`<div class="card" style="margin:10px 0">
+  <b>${s.activity}</b><p>📅 ${s.date} | ⏰ ${s.time}</p>
+  <button class="btn" onclick="deleteSchedule(${i})">Hapus</button></div>`).join("")
+  :"<p>Belum ada jadwal.</p>";
+ }
+ render();
+ document.getElementById("scheduleForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  schedules.push({
+   activity:document.getElementById("activity").value,
+   date:document.getElementById("date").value,
+   time:document.getElementById("time").value
+  });
+  localStorage.setItem("schedules",JSON.stringify(schedules));
+  showSchedule();
+ });
+}
+function deleteSchedule(i){
+ let schedules=JSON.parse(localStorage.getItem("schedules")||"[]");
+ schedules.splice(i,1);
+ localStorage.setItem("schedules",JSON.stringify(schedules));
+ showSchedule();
+}
+
+// PERKEMBANGAN
+function showProgress(){
+ page("📊 Perkembangan Belajar",`
+ <div class="card"><h3>📖 Materi dibuka</h3><h1>${learnCount}</h1></div>
+ <div class="card"><h3>🏆 Kuis diselesaikan</h3><h1>${quizCount}</h1></div>
+ <div class="card"><h3>⭐ Nilai terbaik</h3><h1>${bestScore}/100</h1></div>
+ <p>Data perkembangan disimpan pada browser perangkat ini.</p>
+ `);
+}
+
+// TIPS
+function showTips(){
+ page("💡 Tips Belajar",`
+ <div class="card">
+ <h3>1. Buat jadwal belajar</h3>
+ <p>Tentukan waktu belajar setiap hari agar lebih teratur.</p>
+ </div>
+ <div class="card">
+ <h3>2. Belajar sedikit demi sedikit</h3>
+ <p>Belajar 25-30 menit dengan istirahat singkat dapat membantu fokus.</p>
+ </div>
+ <div class="card">
+ <h3>3. Kerjakan latihan soal</h3>
+ <p>Latihan soal membantu mengukur pemahaman materi.</p>
+ </div>
+ <div class="card">
+ <h3>4. Catat hal penting</h3>
+ <p>Buat rangkuman dengan bahasa sendiri agar mudah diingat.</p>
+ </div>
+ <div class="card">
+ <h3>5. Istirahat yang cukup</h3>
+ <p>Jaga keseimbangan antara belajar dan istirahat.</p>
+ </div>
+ `);
+}
+</script>
+</body>
+</html>
